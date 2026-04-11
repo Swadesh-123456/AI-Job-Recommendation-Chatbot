@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Job Chatbot</title>
+    <style>
+body { font-family: Arial; padding: 20px; }
+#chat { border: 1px solid #ccc; padding: 10px; height: 300px; overflow-y: auto; }
+input { padding: 10px; width: 70%; }
+button { padding: 10px; background: blue; color: white; }
+</style>
+</head>
+<body>
+
+<h2>💼 AI Job Chatbot</h2>
+
+<input id="msg" placeholder="Enter your skills">
+<button onclick="sendMsg()">Send</button>
+
+<div id="chat"></div>
+
+<script>
+async function sendMsg() {
+    let msg = document.getElementById("msg").value;
+
+    let res = await fetch("http://localhost:5000/chat", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ message: msg })
+    });
+
+    let data = await res.json();
+
+    document.getElementById("chat").innerHTML += 
+        `<p><b>You:</b> ${msg}</p>
+         <p><b>Bot:</b> ${data.reply}</p>`;
+}
+</script>
+
+</body>
+</html>
