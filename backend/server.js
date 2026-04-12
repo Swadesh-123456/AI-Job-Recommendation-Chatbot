@@ -1,19 +1,39 @@
-function getJobSuggestion(input) {
-    input = input.toLowerCase();
+const express = require("express");
+const cors = require("cors");
 
-    if (input.includes("python") && input.includes("machine learning")) {
-        return "Best Role: AI Engineer 🤖";
+const app = express();
+
+app.use(cors());
+app.use(express.json());
+
+// Home route
+app.get("/", (req, res) => {
+    res.send("Server Running 🚀");
+});
+
+// Chat API
+app.post("/chat", (req, res) => {
+    const userMessage = req.body.message.toLowerCase();
+
+    let reply = "";
+
+    if (userMessage.includes("python")) {
+        reply = "Roles: Data Scientist / Backend Developer 👨‍💻";
     }
-    else if (input.includes("python")) {
-        return "Roles: Data Scientist / Backend Developer 👨‍💻";
+    else if (userMessage.includes("java")) {
+        reply = "Roles: Backend Developer / Android Developer ☕";
     }
-    else if (input.includes("java")) {
-        return "Roles: Backend Developer / Android Developer ☕";
-    }
-    else if (input.includes("html") || input.includes("css")) {
-        return "Role: Frontend Developer 🎨";
+    else if (userMessage.includes("html") || userMessage.includes("css")) {
+        reply = "Role: Frontend Developer 🎨";
     }
     else {
-        return "Please tell me your skills like Python, Java, React 😊";
+        reply = "Please tell me your skills like Python, Java, HTML 😊";
     }
-}
+
+    res.json({ reply });
+});
+
+// Server start
+app.listen(5000, () => {
+    console.log("Server running on port 5000");
+});
