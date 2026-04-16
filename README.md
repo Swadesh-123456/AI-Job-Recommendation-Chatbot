@@ -26,7 +26,7 @@ This project is an AI-based chatbot that recommends jobs to users based on their
 - requirements.txt → dependencies
 
 ## 🔗 GitHub Link
-(Add your GitHub link here)
+(https://github.com/Swadesh-123456/AI-Job-Recommendation-Chatbot)
 
 ## 👨‍💻 Author
 Swadesh Vishwakarma
